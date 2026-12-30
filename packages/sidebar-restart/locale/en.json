@@ -1,0 +1,7 @@
+{
+  "nav.label": "Restart",
+  "page.title": "Restart DSH",
+  "page.desc": "Restart the DeepSeek Harness desktop application. Unsaved work is closed; the app relaunches automatically.",
+  "page.accepted": "Restart requested. DSH will relaunch shortly.",
+  "page.retry": "Retry restart"
+}
