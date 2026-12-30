@@ -1,0 +1,7 @@
+{
+  "nav.label": "重启",
+  "page.title": "重启 DSH",
+  "page.desc": "重启 DeepSeek Harness 桌面应用。未保存的内容会关闭，应用将自动重新启动。",
+  "page.accepted": "已请求重启，DSH 即将重新启动。",
+  "page.retry": "重试重启"
+}
