@@ -43,11 +43,15 @@ if (-not $pkg.dsh."profile.bundles") {
     }
 }
 $bundles = @($pkg.dsh."profile.bundles")
-foreach ($name in @("@local/sidebar-restart", "@local/sidebar-restart-main-ext")) {
+# Only packages declaring dsh.bundle.patch may be registered as bundles.
+# The Electron main extension uses dsh.desktop.main and must never be one.
+$retiredBundles = @("@local/sidebar-restart-main-ext")
+$bundles = @($bundles | Where-Object { $_ -and ($retiredBundles -notcontains $_) })
+foreach ($name in @("@local/sidebar-restart")) {
     if ($bundles -notcontains $name) { $bundles += $name }
 }
 $pkg.dsh."profile.bundles" = $bundles
 $pkg | ConvertTo-Json -Depth 20 | Set-Content $pkgPath -Encoding UTF8 -NoNewline
 
 Write-Host ""
-Write-Host "Install complete. Restart DeepSeek Harness once to load the main extension, then click '重启' in the left sidebar."
+Write-Host "Install complete. Restart DeepSeek Harness once to load the main extension, then click 'Restart' in the left sidebar."
