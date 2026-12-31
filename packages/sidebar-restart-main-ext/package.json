@@ -1,6 +1,6 @@
 {
   "name": "@local/sidebar-restart-main-ext",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Electron main extension: watches the restart-request marker written by @local/sidebar-restart and relaunches DSH.",
