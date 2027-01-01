@@ -6,9 +6,8 @@
  * WorkBuddy). Clicking the row selects the `main` panel keyed by
  * PANEL_ID, whose component immediately POSTs to the Host webServer
  * route `/dsh-restart-request` (same-origin: the page is served by the
- * Host webServer at 127.0.0.1:PORT). The Host handler writes the restart
- * marker; Electron main (@local/sidebar-restart-main-ext) watches it and
- * relaunches the app.
+ * Host webServer at 127.0.0.1:PORT). The Host handler starts a detached
+ * restart helper which stops the old app processes and relaunches DSH.
  *
  * Registration model:
  *   1. `sidebar.panellist` list slot with { id, order, label } → nav row
